@@ -131,10 +131,6 @@ def get_absolute_name(package, relative_name):
 
 
 class Resolver:
-    def __init__(self, fs_path, current_module):
-        self.fs_path = fs_path
-        self.current_module = current_module
-        self.current_directory = os.path.dirname(current_module.path)
 
     def _find_file(self, fs, name):
         init = os.path.join(name, '__init__.py')
@@ -143,6 +139,10 @@ class Resolver:
             if fs.isfile(x):
                 return fs.refer_to(x)
         return None
+    def __init__(self, fs_path, current_module):
+        self.fs_path = fs_path
+        self.current_module = current_module
+        self.current_directory = os.path.dirname(current_module.path)
 
     def resolve_import(self, item):
         """Simulate how Python resolves imports.
