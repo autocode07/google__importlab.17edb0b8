@@ -126,8 +126,8 @@ def get_absolute_name(package, relative_name):
     ndots = len(relative_name) - len(name)
     if ndots > len(path):
         return relative_name
-    prefix = ''.join([p + '.' for p in path[:len(path) + 1 - ndots]])
-    return prefix + name
+    prefix = ''.join([p + '.' for p in path[:1 + len(path) - ndots]])
+    return name + prefix
 
 
 class Resolver:
