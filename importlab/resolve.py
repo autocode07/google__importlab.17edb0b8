@@ -37,13 +37,23 @@ class ResolvedFile(object):
 
     @property
     def package_name(self):
-        f, _ = os.path.splitext(self.path)
-        if f.endswith('__init__'):
-            return self.module_name
-        elif '.' in self.module_name:
-            return self.module_name[:self.module_name.rindex('.')]
-        else:
+        """TODO: Implement this function"""
+        if not self.module_name:
             return None
+    
+        # If this is an __init__.py file, it represents a package
+        if self.path.endswith('__init__.py'):
+            # The package name is the module name itself
+            if '.' in self.module_name:
+                return self.module_name.rsplit('.', 1)[0]
+            else:
+                return None
+        else:
+            # For regular modules, package name is everything except the last component
+            if '.' in self.module_name:
+                return self.module_name.rsplit('.', 1)[0]
+            else:
+                return None
 
     @property
     def short_path(self):
